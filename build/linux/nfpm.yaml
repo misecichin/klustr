@@ -21,6 +21,15 @@ license: Apache-2.0
 depends:
   - libwebkit2gtk-4.1-0
   - libgtk-3-0
+overrides:
+  # Fedora and openSUSE name these packages differently; the shared-library
+  # provides are the same on both.
+  rpm:
+    depends:
+      - libwebkit2gtk-4.1.so.0()(64bit)
+      - libgtk-3.so.0()(64bit)
+rpm:
+  group: Applications/System
 contents:
   - src: build/bin/klustr
     dst: /usr/bin/klustr

@@ -32,8 +32,10 @@ wails3 task build KLUSTR_VERSION=v1.2.3      # stamped with a release version
 
 ## Linux (`linux/`, `aur/`)
 
-- `nfpm.yaml`: the `.deb` the release workflow builds with nfpm. It depends on
-  WebKit2GTK 4.1 and GTK3, which the app builds against (the `gtk3` tag).
-- `klustr.desktop`: the desktop entry the `.deb` installs.
+- `nfpm.yaml`: the `.deb` and `.rpm` the release workflow builds with nfpm.
+  They depend on WebKit2GTK 4.1 and GTK3, which the app builds against (the
+  `gtk3` tag); the `.rpm` names them by shared library so the same package
+  installs on Fedora and openSUSE.
+- `klustr.desktop`: the desktop entry the packages install.
 - `aur/PKGBUILD.tmpl`: the `klustr-bin` AUR package that `publish-packages.yml`
   renders for each release.

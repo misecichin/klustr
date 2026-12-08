@@ -27,7 +27,8 @@
 <p align="center">
   <strong>macOS</strong>&nbsp;·&nbsp;<code>brew tap sametkum/klustr && brew install klustr</code><br>
   <strong>Arch / CachyOS / Manjaro</strong>&nbsp;·&nbsp;<code>paru -S klustr-bin</code><br>
-  <strong>Debian / Ubuntu</strong>&nbsp;·&nbsp;<code>sudo apt install ./klustr_*_amd64.deb</code> &nbsp;(<a href="#debian--ubuntu-deb">download first</a>)
+  <strong>Debian / Ubuntu</strong>&nbsp;·&nbsp;<code>sudo apt install ./klustr_*_amd64.deb</code> &nbsp;(<a href="#debian--ubuntu-deb">download first</a>)<br>
+  <strong>Fedora / openSUSE</strong>&nbsp;·&nbsp;<code>sudo dnf install ./klustr-*.x86_64.rpm</code> &nbsp;(<a href="#fedora--opensuse-rpm">download first</a>)
 </p>
 <p align="center">
   <a href="#install">other install options</a>
@@ -146,6 +147,17 @@ VERSION="$(curl -fsSL https://api.github.com/repos/SametKUM/klustr/releases/late
 DEB="klustr_${VERSION#v}_$(dpkg --print-architecture).deb"
 curl -LO "https://github.com/SametKUM/klustr/releases/download/${VERSION}/${DEB}"
 sudo apt install "./${DEB}"
+```
+
+#### Fedora / openSUSE (.rpm)
+
+The .rpm pulls in WebKit2GTK 4.1 and GTK3 and registers a `klustr` desktop entry. On openSUSE use `sudo zypper install` instead of `dnf`.
+
+```bash
+VERSION="$(curl -fsSL https://api.github.com/repos/SametKUM/klustr/releases/latest | grep -oP '"tag_name":\s*"\K[^"]+')"
+RPM="klustr-${VERSION#v}-1.$(uname -m).rpm"
+curl -LO "https://github.com/SametKUM/klustr/releases/download/${VERSION}/${RPM}"
+sudo dnf install "./${RPM}"
 ```
 
 #### Manual (tarball)
